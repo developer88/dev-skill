@@ -17,6 +17,7 @@ Universal development rules and behavioral constraints for AI coding agents (Ant
 
 2. **Execution Environment Hygiene:**
    - **Node.js & NPM inside WSL**: On Windows workstations with WSL, `npm` and `node` tasks must always run inside WSL (`wsl -- npm ...`), avoiding native Windows node path conflicts.
+   - **GitHub CLI (`gh`)**: Always use `gh` for GitHub operations (PRs, issues, review comments). If `GITHUB_TOKEN` lacks permissions, unset it (`$env:GITHUB_TOKEN = $null` in PowerShell / `unset GITHUB_TOKEN` in bash) so `gh` falls back to the authenticated keyring account.
 
 3. **Comprehensive Test Coverage:**
    - **Full test pyramid**: Every piece of work must have thorough test coverage—not just unit tests, but also integration tests and screenshot / visual regression tests for UI changes.
