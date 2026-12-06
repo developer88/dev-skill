@@ -1,6 +1,6 @@
 ---
 name: dev-skill
-description: General rules on how things work and how the AI agent must behave across projects, including strict release, git, test coverage, manual acceptance, changelogs, Obsidian Kanban tasks, and execution constraints.
+description: General rules on how things work and how the AI agent must behave across projects, including mandatory experienced-llms usage, strict release, git, test coverage, manual acceptance, changelogs, Obsidian Kanban tasks, and execution constraints.
 ---
 
 # Dev Skill: General Rules & Agent Behavior
@@ -69,3 +69,11 @@ When adding or managing tasks on an Obsidian Kanban board:
 - **Verification Before Completion:** Always run test suites and verification checks before declaring a task complete.
 - **Clean Git State:** Inspect changes with `git status -s` and `git diff` before committing.
 - **Safety First:** Never commit secrets, credentials, or `.env` files to version control.
+
+## 7. Mandatory Operational Memory (`experienced-llms`)
+
+You **MUST** use `experienced-llms` across all coding and project tasks:
+
+- **Session Start:** Read `~/.experienced-llms/EXPERIENCE.md` (if present) before proposing solutions or running commands so you follow the user's established preferences, environment constraints, and safeguards.
+- **Continuous Learning:** Whenever the user corrects you, states a recurring preference/workflow rule, or you uncover a non-obvious project gotcha or defensive heuristic, immediately log it via `experienced-llms log "<rule>" --category <category> --scope <scope> --reason "<context>"`.
+- **Follow the `experienced-llm` Skill:** Load and follow the `experienced-llm` skill protocol (`experienced-llms status`, `experienced-llms doctor`, and `experienced-llms consolidate` when needed) whenever interacting with operational memory.
