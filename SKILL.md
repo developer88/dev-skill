@@ -34,6 +34,7 @@ This skill defines universal operational rules, safety boundaries, and workflow 
 - **Node.js & NPM:** ALWAYS execute `npm` and `node` inside WSL (e.g., `npm install`, `npm run dev`, `npm test`, `npm run build`).
 - **Windows Host:** Never invoke `node` directly from Windows itself.
 - **GitHub CLI (`gh`):** Always use `gh` to interact with GitHub (PRs, issues, review comments, etc.). If `GITHUB_TOKEN` lacks required permissions (e.g., `Resource not accessible by personal access token`), unset `GITHUB_TOKEN` in the command (`$env:GITHUB_TOKEN = $null;` in PowerShell or `unset GITHUB_TOKEN` in bash) so `gh` uses the authenticated keyring account.
+- **PR / Issue Markdown Bodies (`--body-file` Only):** Never pass multi-line markdown, backticks, quotes, or `\n` escapes inline via `--body "..."` in PowerShell or bash (shell escaping mangles backticks into `\\...\\`, turns `\a`/`\r`/`\t` into control characters like `^G`, and breaks formatting). Always write the markdown body to a file first (e.g., via `write_file`) and pass `--body-file <path>`, then verify the result with `gh pr view <num> --json body` (or `gh issue view`) to confirm clean markdown with zero stray backslashes or control characters.
 
 ## 3. Comprehensive Test Coverage
 
